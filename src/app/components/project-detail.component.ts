@@ -1,4 +1,4 @@
-import { Component, ElementRef, EffectRef, effect, computed, ViewChildren, QueryList, NgZone, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, ElementRef, EffectRef, effect, computed, ViewChildren, QueryList, NgZone, ChangeDetectorRef, signal, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { StateService } from '../services/state.service';
 import { gsap } from 'gsap';
@@ -8,13 +8,13 @@ import { gsap } from 'gsap';
     standalone: true,
     imports: [CommonModule],
     template: `
-    <div *ngIf="project()" class="fixed inset-0 z-[60] flex justify-end">
+    <div [class.invisible]="!project()" [class.pointer-events-none]="!project()" class="fixed inset-0 z-[60] flex justify-end">
         <!-- Backdrop -->
         <div class="project-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer" (click)="close()"></div>
 
         <!-- Panel -->
         <div class="project-detail-panel w-full md:w-[50vw] h-full bg-[#111] text-mukko-white relative overflow-y-auto transform translate-x-full">
-            <button (click)="close()" class="absolute top-6 right-6 text-white mix-blend-difference z-50 text-xl font-mono hover:rotate-90 transition-transform">
+            <button type="button" (click)="close()" class="absolute top-6 right-6 text-white mix-blend-difference z-50 text-xl font-mono hover:rotate-90 transition-transform">
                 ✕
             </button>
 
@@ -25,8 +25,10 @@ import { gsap } from 'gsap';
                 <!-- Gallery Section -->
                 <div class="mb-8">
                      <!-- Main Image -->
-                     <div class="relative w-full aspect-video bg-zinc-800 overflow-hidden group select-none mb-4">
-                         <img [src]="currentImage()" class="w-full h-full object-cover transition-opacity duration-300">
+                     <div class="relative w-full h-[35vh] flex justify-center items-center group select-none mb-4">
+
+                         <img [src]="currentImage()"
+                              class="w-auto h-auto max-w-full max-h-full object-cover transition-opacity duration-300">
                          
                          <!-- Navigation Controls (Always Visible) -->
                          <div *ngIf="hasMultipleImages()" class="absolute inset-0 flex items-center justify-between px-4 pointer-events-none">
@@ -43,7 +45,7 @@ import { gsap } from 'gsap';
                      <div *ngIf="hasMultipleImages()" class="flex flex-wrap gap-2">
                         <div *ngFor="let img of allImages(); let i = index" 
                              (click)="setIndex(i, $event)"
-                             class="h-16 aspect-video cursor-pointer overflow-hidden opacity-50 hover:opacity-100 transition-all border-2"
+                             class="h-24 aspect-square cursor-pointer overflow-hidden opacity-50 hover:opacity-100 transition-all border-2"
                              [class.border-white]="currentImageIndex() === i"
                              [class.border-transparent]="currentImageIndex() !== i"
                              [class.opacity-100]="currentImageIndex() === i">
@@ -118,7 +120,6 @@ export class ProjectDetailComponent {
         e.stopPropagation();
         this.currentImageIndex.set(i);
     }
-
     animateOpen() {
         setTimeout(() => {
             gsap.fromTo('.project-detail-panel',
