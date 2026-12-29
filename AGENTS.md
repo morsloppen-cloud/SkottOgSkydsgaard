@@ -19,6 +19,41 @@ Push til `main` starter `.github/workflows/deploy.yml`: `npm ci`, `npm run build
 - **Domænet:** `public/CNAME` skal indeholde `skaps.dk`. Slet den ikke.
 - **Repoet er offentligt:** commit aldrig adgangskoder, kundeoplysninger eller billeder uden tilladelse. Det gælder også `original-images/`.
 
+## Projekttekster: samme stil og format
+
+Alle projekter skal læses, som om de er skrevet af samme person. Strømlin derfor altid teksten på et nyt projekt efter reglerne her, også når brugeren selv leverer en tekst eller kun nogle stikord. Læs de eksisterende tekster i `projects.json` først, og ram samme tone og længde.
+
+**Overskrift (`title`):** *Hvad, hvor*. Kort og uden kundens navn, fx "Halvsvingstrappe, Risskov" eller "Tag og gavle, Egå". Er stedet kendt i sig selv, bruges det i stedet for byen: "Toiletvogn, Ofelia Plads", "EKKO, SMUKfest".
+
+**Brødtekst (`description`):** 2-3 korte sætninger, ca. 20-40 ord, i denne rækkefølge:
+
+1. Hvad er lavet, og til hvem eller hvad.
+2. Materialer og metode.
+3. Det særlige ved opgaven: en funktion, en detalje, genbrug eller hvem der er samarbejdet med.
+
+**Tone:** Konkret og nøgtern. Nævn rigtige materialer, mål og teknikker i stedet for salgsord som "eksklusiv", "unik" og "kompromisløs". Skriv i hele sætninger eller korte konstateringer ("Udført i ..."), ikke som en liste af opgaver. Brug kun "vi" og "vores", når det tilføjer noget.
+
+**Eksempel:**
+
+- Stikord: "Indendørs trappe udført af genbrugsgulvbrædder for privat kunde i Risskov"
+- Overskrift: "Halvsvingstrappe, Risskov"
+- Brødtekst: "Indendørs halvsvingstrappe i privat hjem. Trinene er skåret af genbrugte gulvbrædder, som har beholdt deres glød og spor af brug, og stødtrinene er i krydsfiner. De sidste billeder viser trappen før."
+
+**De øvrige felter:**
+
+- `category`: kun `Design`, `Byggeprojekt` eller `Renovering`.
+- `client`: firmaets navn, eller `Privatkunde`. Skriv aldrig navn eller adresse på en privatkunde.
+- `location`: by eller sted. `year`: årstal, fx `2026`.
+- `number` og `id`: næste ledige nummer. Eksisterende projekter beholder deres nummer.
+- Rækkefølgen i `projects.json` er rækkefølgen på forsiden. Spørg, hvor et nyt projekt skal stå. Oversigten sorteres selv efter nummer.
+- `showOnMainPage: false` skjuler projektet på forsiden, men ikke i oversigten.
+- Ingen mellemrum først eller sidst i felterne.
+- Stavemåder: SMUKfest, EKKO, JDH-BYG, McDonald's, CNC-maskine.
+
+**Fakta:** Find ikke på noget. Mangler der materiale, kunde, sted, år eller hvad ejerne selv har udført, så spørg. Har du aflæst en detalje fra et billede eller fundet den online, så sig det, og få den bekræftet.
+
+**Før det gemmes:** Vis overskrift og brødtekst, og få et ja. Ret ikke de eksisterende projekters tekster uden at spørge, men sig til, hvis en af dem falder uden for stilen.
+
 ## Tilføj billeder: konvertér altid til WebP først
 
 Billeder skal konverteres med PowerShell-scriptet, før de committes. Læg aldrig jpg, png eller heic på sitet.

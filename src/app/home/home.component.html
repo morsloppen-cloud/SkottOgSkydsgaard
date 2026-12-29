@@ -32,6 +32,7 @@
           <!-- Image Container -->
           <div class="w-full h-[60vh] md:h-[40vh] overflow-hidden bg-zinc-900 rounded-sm relative">
             <img loading="lazy" [src]="project.image"
+              [style.object-position]="'50% ' + (project.imagePosition ?? 50) + '%'"
               class="project-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out"
               #projectImage alt="{{project.title}}">
 
