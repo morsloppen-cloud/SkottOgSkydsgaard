@@ -8,7 +8,7 @@ import { gsap } from 'gsap';
     standalone: true,
     imports: [CommonModule],
     template: `
-    <div [class.invisible]="!project()" [class.pointer-events-none]="!project()" class="fixed inset-0 z-[60] flex justify-end">
+    <div *ngIf="project()" class="fixed inset-0 z-[60] flex justify-end">
         <!-- Backdrop -->
         <div class="project-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer" (click)="close()"></div>
 
@@ -27,7 +27,7 @@ import { gsap } from 'gsap';
                      <!-- Main Image -->
                      <div class="relative w-full h-[35vh] flex justify-center items-center group select-none mb-4">
 
-                         <img [src]="currentImage()"
+                         <img [src]="currentImage()" [alt]="project()?.title"
                               class="w-auto h-auto max-w-full max-h-full object-cover transition-opacity duration-300">
                          
                          <!-- Navigation Controls (Always Visible) -->
@@ -49,7 +49,7 @@ import { gsap } from 'gsap';
                              [class.border-white]="currentImageIndex() === i"
                              [class.border-transparent]="currentImageIndex() !== i"
                              [class.opacity-100]="currentImageIndex() === i">
-                             <img loading="lazy" [src]="img" class="w-full h-full object-cover">
+                             <img loading="lazy" [src]="img" alt="" class="w-full h-full object-cover">
                         </div>
                      </div>
                 </div>

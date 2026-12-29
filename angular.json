@@ -18,6 +18,8 @@
           "options": {
             "outputPath": "dist/portfolio",
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {

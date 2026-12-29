@@ -26,7 +26,7 @@ import { StateService } from '../services/state.service';
 
       <!-- Right: Index -->
       <div class="flex-1 flex justify-end font-mono text-sm tracking-widest z-50 pointer-events-auto">
-          <a routerLink="/index" routerLinkActive="opacity-50" class="hover:opacity-50 transition-opacity uppercase">Portfolio</a>
+          <a routerLink="/projekter" routerLinkActive="opacity-50" class="hover:opacity-50 transition-opacity uppercase">Portfolio</a>
       </div>
     </nav>
   `
@@ -37,7 +37,7 @@ export class NavbarComponent {
     constructor(public state: StateService, private router: Router) {
         this.router.events.subscribe(event => {
             if (event instanceof NavigationEnd) {
-                this.isIndex = this.router.url.includes('index');
+                this.isIndex = this.router.url.split(/[?#]/)[0] === '/projekter';
             }
         });
     }

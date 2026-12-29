@@ -1,7 +1,8 @@
-import { Component, OnInit, HostListener, QueryList, ViewChildren, ElementRef, AfterViewInit, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, PLATFORM_ID, inject, HostListener, QueryList, ViewChildren, ElementRef, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ProjectService } from '../services/project.service';
 import { StateService } from '../services/state.service';
+import { SeoService } from '../services/seo.service';
 import { Project } from '../models/project.model';
 import { gsap } from 'gsap';
 
@@ -13,6 +14,7 @@ import { gsap } from 'gsap';
     template: `
     <div class="min-h-screen bg-mukko-white w-full pt-32 px-6 md:px-12 pb-32 text-black">
         <div class="w-full mx-auto">
+            <h1 class="sr-only">Projekter af Skøtt & Skydsgaard</h1>
             
             <!-- Table Header -->
             <!-- Fixed Header -->
@@ -29,8 +31,9 @@ import { gsap } from 'gsap';
 
             <!-- Table Rows -->
             <div>
-                <div *ngFor="let project of displayProjects; let i = index" 
-                     (click)="openProject(project)"
+                <a *ngFor="let project of displayProjects; let i = index" 
+                     [href]="projectUrl(project)"
+                     (click)="openProject(project, $event)"
                      #rowItem
                      class="project-row grid grid-cols-12 gap-4 py-3 border-b border-black/10 hover:bg-black hover:text-white transition-colors cursor-pointer items-baseline group opacity-0 translate-y-4">
                     
@@ -41,7 +44,7 @@ import { gsap } from 'gsap';
                     <div class="hidden md:block md:col-span-1 text-xs font-mono text-neutral-500 group-hover:text-neutral-400">{{ project.year }}</div>
                     <div class="col-span-4 md:col-span-2 text-xs uppercase text-neutral-500 group-hover:text-neutral-400 text-right md:text-left truncate">{{ project.category }}</div>
 
-                </div>
+                </a>
             </div>
             
             <!-- Loading Indicator -->
@@ -57,21 +60,31 @@ export class IndexComponent implements OnInit, AfterViewInit {
     displayProjects: Project[] = [];
     @ViewChildren('rowItem') rowItems!: QueryList<ElementRef>;
 
-    constructor(private projectService: ProjectService, private state: StateService, private cdr: ChangeDetectorRef) { }
+    private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+    constructor(private projectService: ProjectService, private state: StateService, private cdr: ChangeDetectorRef, private seo: SeoService) { }
 
     ngOnInit() {
-        this.projectService.getProjects().subscribe({
-            next: (data) => {
-                // projects.json is in front page order; the index is listed by number
-                this.allProjects = [...data].sort((a, b) => a.number.localeCompare(b.number));
-                this.displayProjects = []; // Clear current
-                this.loadInitial();
-            },
-            error: (err) => console.error('Error loading projects in Index:', err)
+        // projects.json is in front page order; the index is listed by number
+        this.allProjects = [...this.projectService.getProjects()].sort((a, b) => a.number.localeCompare(b.number));
+        // The prerendered page lists each project once; the repeats for the endless scroll come in the browser
+        this.displayProjects = [...this.allProjects];
+
+        this.seo.setPage({
+            title: 'Projekter | Skøtt & Skydsgaard, tømrer og snedker i Mørke',
+            description: 'Se vores projekter: renovering, trapper, tage, skure, CNC-fræsede skilte og byggeri til blandt andre SMUKfest. Tømrer og snedker i Mørke, Syddjurs.',
+            path: '/projekter/',
+            image: this.allProjects[0]?.image
         });
     }
 
+    projectUrl(project: Project): string {
+        return this.projectService.urlFor(project);
+    }
+
     ngAfterViewInit() {
+        if (!this.isBrowser) return;
+
         this.rowItems.changes.subscribe(list => {
             // console.log('Index rows changed. Count:', list.length);
             // Animate only the new rows that are hidden
@@ -92,14 +105,12 @@ export class IndexComponent implements OnInit, AfterViewInit {
                 });
             }
         });
-    }
 
-    loadInitial() {
         // Start with a few sets to fill screen
-        for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
             this.appendBatch();
-        }
-        this.cdr.detectChanges(); // Trigger change detection to update ViewChildren
+            this.appendBatch();
+        });
     }
 
     loadMore() {
@@ -107,15 +118,15 @@ export class IndexComponent implements OnInit, AfterViewInit {
     }
 
     appendBatch() {
-        const startIdx = this.displayProjects.length;
-        // Clone logic for infinite scroll
-        const batch = this.allProjects.map(p => ({ ...p, id: Math.random() }));
-        this.displayProjects.push(...batch);
+        // Repeat the list for infinite scroll
+        this.displayProjects.push(...this.allProjects);
         // Force change detection to trigger ViewChildren changes event immediately
         this.cdr.detectChanges();
     }
 
-    openProject(project: Project) {
+    openProject(project: Project, event: MouseEvent) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return; // Let the browser open a new tab
+        event.preventDefault();
         this.state.openProject(project);
     }
 

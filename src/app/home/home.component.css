@@ -2,7 +2,7 @@
     display: block;
 }
 
-/* Hide logos initially to prevent flash before animation */
+/* Hide logos and hero text initially to prevent flash before animation */
 .logo-hidden {
     opacity: 0;
 }

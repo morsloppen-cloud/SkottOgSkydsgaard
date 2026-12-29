@@ -18,17 +18,17 @@ import { gsap } from 'gsap';
             <div class="font-mono text-xs md:text-sm uppercase leading-relaxed tracking-wide space-y-8">
                 <div>
                     <p class="mb-2">Bare to barndomsvenner, der har slået sig sammen om at bygge og skabe.</p>
-                    <p class="text-black/50">Håndværk · Tømrer</p>
+                    <p class="text-black/50">Tømrer · Snedker</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-black/10">
                     <div>
                         <h4 class="text-black/50 mb-2">Kontakt</h4>
-                        <a href="tel:21183808" class="block hover:text-black/60 transition-colors">21 18 38 08</a>
+                        <a href="tel:53552945" class="block hover:text-black/60 transition-colors">53 55 29 45</a>
                         <a href="mailto:info@skaps.dk" class="block hover:text-black/60 transition-colors">info@skaps.dk</a>
                         <div class="mt-4">
                             <p>Vesterskovgårdsvej 10</p>
-                            <p>Mørke, Denmark</p>
+                            <p>8544 Mørke</p>
                         </div>
                     </div>
                     <div>

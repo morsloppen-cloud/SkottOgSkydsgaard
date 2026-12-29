@@ -19,6 +19,14 @@ Push til `main` starter `.github/workflows/deploy.yml`: `npm ci`, `npm run build
 - **Domænet:** `public/CNAME` skal indeholde `skaps.dk`. Slet den ikke.
 - **Repoet er offentligt:** commit aldrig adgangskoder, kundeoplysninger eller billeder uden tilladelse. Det gælder også `original-images/`.
 
+## Søgemaskiner og AI
+
+`npm run build` laver en færdig HTML-side for forsiden, `/projekter/` og hvert projekt, så Google og AI kan læse teksten uden at køre JavaScript. Derefter laver `scripts/generate-sitemap.mjs` filen `sitemap.xml`.
+
+- **Projektets adresse** kommer af overskriften: "Halvsvingstrappe, Risskov" bliver til `/projekter/halvsvingstrappe-risskov/`. Ændres overskriften, holder den gamle adresse op med at virke, så gør brugeren opmærksom på det.
+- **Titel, beskrivelse og firmaoplysninger** til Google står i `home.component.ts`, `index.component.ts` og `project.component.ts`. Navn, adresse og telefonnummer skal være ens på sitet og i Google-virksomhedsprofilen.
+- **Kode, der bruger `window` eller `document`,** må kun køre i browseren (`isPlatformBrowser`), ellers fejler bygningen.
+
 ## Projekttekster: samme stil og format
 
 Alle projekter skal læses, som om de er skrevet af samme person. Strømlin derfor altid teksten på et nyt projekt efter reglerne her, også når brugeren selv leverer en tekst eller kun nogle stikord. Læs de eksisterende tekster i `projects.json` først, og ram samme tone og længde.

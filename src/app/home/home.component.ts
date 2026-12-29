@@ -1,12 +1,39 @@
-import { Component, ElementRef, OnInit, ViewChildren, ViewChild, QueryList, AfterViewInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, OnInit, ViewChildren, ViewChild, QueryList, AfterViewInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ProjectService } from '../services/project.service';
 import { StateService } from '../services/state.service';
+import { SeoService } from '../services/seo.service';
 import { Project } from '../models/project.model';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+
+/** Virksomhedens oplysninger i det format, søgemaskiner læser (schema.org) */
+const BUSINESS = {
+    '@context': 'https://schema.org',
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': 'https://skaps.dk/#virksomhed',
+    name: 'Skøtt & Skydsgaard ApS',
+    description: 'Tømrer og snedker i Mørke. Klassisk tømrerarbejde, special design og skræddersyede løsninger fra eget værksted til private og virksomheder.',
+    url: 'https://skaps.dk/',
+    logo: 'https://skaps.dk/Skott_skydsgaard_rund.svg',
+    telephone: '+4553552945',
+    email: 'info@skaps.dk',
+    vatID: 'DK44650088',
+    address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Vesterskovgårdsvej 10',
+        postalCode: '8544',
+        addressLocality: 'Mørke',
+        addressCountry: 'DK'
+    },
+    areaServed: ['Mørke', 'Hornslet', 'Rønde', 'Syddjurs', 'Aarhus', 'Østjylland'],
+    sameAs: [
+        'https://www.instagram.com/skoett_og_skydsgaard/',
+        'https://www.facebook.com/profile.php?id=61574216114660'
+    ]
+};
 
 @Component({
     selector: 'app-home',
@@ -22,36 +49,42 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     @ViewChild('skottLogo') skottLogo!: ElementRef;
     @ViewChild('skydsgaardLogo') skydsgaardLogo!: ElementRef;
     private centerObserver?: IntersectionObserver;
+    private startTimer?: ReturnType<typeof setTimeout>;
 
-    constructor(private projectService: ProjectService, private state: StateService, private cdr: ChangeDetectorRef) { }
+    private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-    openProject(project: Project): void {
+    constructor(private projectService: ProjectService, private state: StateService, private seo: SeoService) { }
+
+    projectUrl(project: Project): string {
+        return this.projectService.urlFor(project);
+    }
+
+    openProject(project: Project, event: MouseEvent): void {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return; // Let the browser open a new tab
+        event.preventDefault();
         this.state.openProject(project);
     }
 
     ngOnInit(): void {
-        this.projectService.getProjects().subscribe({
-            next: (data) => {
-                this.projects = data.filter(project => project.showOnMainPage);
-                this.cdr.detectChanges(); // Force update so ViewChildren are found
-            },
-            error: (err) => console.error('Error loading projects in Home:', err)
+        this.projects = this.projectService.getProjects().filter(project => project.showOnMainPage);
+
+        this.seo.setPage({
+            title: 'Tømrer og snedker i Mørke, Syddjurs og Aarhus | Skøtt & Skydsgaard',
+            description: 'Klassisk tømrerarbejde, special design og skræddersyede løsninger fra eget værksted i Mørke. For private og virksomheder i Syddjurs, Aarhus og resten af Østjylland.',
+            path: '/',
+            image: this.projects[0]?.image,
+            structuredData: BUSINESS
         });
     }
 
     ngAfterViewInit(): void {
-        setTimeout(() => {
-            this.initStaticAnimations();
-        }, 100);
+        if (!this.isBrowser) return;
 
-        // Listen for changes to the project list
-        this.projectItems.changes.subscribe(list => {
-            // console.log('ViewChildren changes detected. Count:', list.length);
-            if (list.length > 0) {
-                this.initProjectAnimations();
-                this.initTouchColors();
-            }
-        });
+        this.startTimer = setTimeout(() => {
+            this.initStaticAnimations();
+            this.initProjectAnimations();
+            this.initTouchColors();
+        }, 100);
     }
 
     initStaticAnimations(): void {
@@ -88,9 +121,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         }
 
         // Then animate the subtitle text
-        tl.from('.hero-text', {
+        tl.fromTo('.hero-text', {
             y: 100,
-            opacity: 0,
+            opacity: 0
+        }, {
+            y: 0,
+            opacity: 1,
             duration: 1.5,
             ease: 'power4.out',
             stagger: 0.2
@@ -105,7 +141,10 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
             const el = item.nativeElement;
             const image = el.querySelector('.project-img');
 
-            gsap.fromTo(el,
+            // The prerendered page is readable at once, so leave what the visitor already sees alone
+            const alreadyVisible = el.getBoundingClientRect().top < window.innerHeight;
+
+            if (!alreadyVisible) gsap.fromTo(el,
                 { y: 100, opacity: 0 },
                 {
                     y: 0,
@@ -161,6 +200,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
+        clearTimeout(this.startTimer);
         this.centerObserver?.disconnect();
         ScrollTrigger.getAll().forEach(t => t.kill());
     }
