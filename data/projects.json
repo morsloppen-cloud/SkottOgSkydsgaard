@@ -20,6 +20,7 @@
       "title": "ÆG, SMUKfest",
       "id": 1,
       "image": "/images/projects/æg-skøtt-skydsgaard11.webp",
+      "imagePosition": 97,
       "description": "150 boformer til festivalgæster på SMUKfest. Udført i CNC-forarbejdet støbeplade af poppel og samlet med vores egen version af den klassiske svalehalesamling. Kan samles og skilles ad år efter år med kun en gummihammer.",
       "year": "2024 & 2025",
       "category": "Design"
@@ -40,6 +41,7 @@
       "title": "Børnehus, Rønde",
       "id": 8,
       "image": "/images/projects/roende-boernehus_6.webp",
+      "imagePosition": 30,
       "description": "Bæredygtigt pilotprojekt på 955 m² for Syddjurs Kommune. Facade og tag er beklædt med genbrugsplader, og ydervæggene er isoleret med sammenpresset halm. Udført for JDH-BYG i samarbejde med blandt andre Rytters Tømrerfirma.",
       "year": "2026",
       "category": "Byggeprojekt"
@@ -59,6 +61,7 @@
       "title": "EKKO, SMUKfest",
       "id": 9,
       "image": "/images/projects/ekko-smukfest_5.webp",
+      "imagePosition": 35,
       "description": "SMUKfests nye scene til elektronisk musik, placeret midt mellem bøgetræerne. Spejlfladerne reflekterer skoven om dagen og bliver en del af lysshowet om aftenen. Bygget og monteret i samarbejde med SMUKfest.",
       "year": "2026",
       "category": "Byggeprojekt"
@@ -98,6 +101,7 @@
       "title": "Skur og containergård, Brabrand",
       "id": 3,
       "image": "images/projects/mcdonalds-skur_1.webp",
+      "imagePosition": 78,
       "description": "Opbevaringsskur, containergård og plankeværk til nyopført McDonald's. Skuret er opført som trækonstruktion på støbt sokkel. Udført for JV Construction.",
       "year": "2025",
       "category": "Byggeprojekt"
@@ -119,6 +123,7 @@
       "title": "Toiletvogn, Ofelia Plads",
       "id": 4,
       "image": "/images/projects/toiletvogn_1-skøtt-skydsgaard.webp",
+      "imagePosition": 90,
       "description": "Toiletvogn til havnefronten i København. Udvendigt beklædt med specialfremstillede italienske elementer i tombak, indvendigt med 2 mm rustfri stålplade. Robust i brug og nem at rengøre.",
       "year": "2025",
       "category": "Byggeprojekt"
@@ -136,6 +141,7 @@
       "title": "Værkstedsskilt, Mørke",
       "id": 5,
       "image": "/images/projects/skilt.webp",
+      "imagePosition": 35,
       "description": "Skilt til vores eget værksted. Fræset i krydsfiner på vores CNC-maskine, derefter malet og lakeret med skibslak.",
       "year": "2025",
       "category": "Design"
@@ -152,6 +158,7 @@
       "title": "Havelåge, Rønde",
       "id": 6,
       "image": "/images/projects/havelåge-skøtt-skydsgaard.webp",
+      "imagePosition": 57,
       "description": "Ny havelåge til privat have. Den gamle låge er taget ned, og der er støbt til nye stolper. Låge og stolper er udført i malet træ.",
       "year": "2025",
       "category": "Byggeprojekt"
@@ -172,6 +179,7 @@
       "title": "Halvsvingstrappe, Risskov",
       "id": 7,
       "image": "/images/projects/trappe-risskov_1.webp",
+      "imagePosition": 95,
       "description": "Indendørs halvsvingstrappe i privat hjem. Trinene er skåret af genbrugte gulvbrædder, som har beholdt deres glød og spor af brug, og stødtrinene er i krydsfiner. De sidste billeder viser trappen før.",
       "year": "2026",
       "category": "Renovering"
