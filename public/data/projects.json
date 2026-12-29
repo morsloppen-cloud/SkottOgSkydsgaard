@@ -22,9 +22,44 @@
       "title": "ÆG, SMUKfest",
       "id": 1,
       "image": "/images/projects/æg-skøtt-skydsgaard11.webp",
-      "description": "150 nye boformer til SMUKfest udført i CNC forarbejdet støbeplade af poppel. Designet med øje for den æstetiske oplevelse både indefra og ude samt enkeltstående og i flok. Det store fokus på genanvendelse og modstandsdygtighed ses både i materialevalg, bearbejdningsprocesser og vores egen version af den klassiske svalehalesamling, som muliggør at alt kan samles og pilles ned, år efter år, med ikke andet end en gummihammer.  ",
+      "description": "150 boformer til festivalgæster på SMUKfest. Udført i CNC-forarbejdet støbeplade af poppel og samlet med vores egen version af den klassiske svalehalesamling. Kan samles og skilles ad år efter år med kun en gummihammer.",
       "year": "2024 & 2025",
-      "category": "Design "
+      "category": "Design"
+    },
+    {
+      "showOnMainPage": true,
+      "extraImages": [
+        "/images/projects/roende-boernehus_2.webp",
+        "/images/projects/roende-boernehus_3.webp",
+        "/images/projects/roende-boernehus_4.webp",
+        "/images/projects/roende-boernehus_5.webp"
+      ],
+      "number": "008",
+      "client": "JDH-BYG",
+      "location": "Rønde",
+      "title": "Børnehus, Rønde",
+      "id": 8,
+      "image": "/images/projects/roende-boernehus_1.webp",
+      "description": "Bæredygtigt pilotprojekt på 955 m² for Syddjurs Kommune. Facade og tag er beklædt med genbrugsplader, og ydervæggene er isoleret med sammenpresset halm. Udført for JDH-BYG i samarbejde med blandt andre Rytters Tømrerfirma.",
+      "year": "2026",
+      "category": "Byggeprojekt"
+    },
+    {
+      "showOnMainPage": true,
+      "extraImages": [
+        "/images/projects/ekko-smukfest_2.webp",
+        "/images/projects/ekko-smukfest_3.webp",
+        "/images/projects/ekko-smukfest_4.webp"
+      ],
+      "number": "009",
+      "client": "SMUKfest",
+      "location": "Skanderborg",
+      "title": "EKKO, SMUKfest",
+      "id": 9,
+      "image": "/images/projects/ekko-smukfest_1.webp",
+      "description": "SMUKfests nye scene til elektronisk musik, placeret midt mellem bøgetræerne. Spejlfladerne reflekterer skoven om dagen og bliver en del af lysshowet om aftenen. Bygget og monteret i samarbejde med SMUKfest.",
+      "year": "2026",
+      "category": "Byggeprojekt"
     },
     {
       "showOnMainPage": true,
@@ -40,11 +75,11 @@
       ],
       "number": "002",
       "client": "Privatkunde",
-      "location": "Skæring Sandager, Egå ",
-      "title": "Tegltag, Egå ",
+      "location": "Skæring Sandager, Egå",
+      "title": "Tag og gavle, Egå",
       "id": 2,
       "image": "/images/projects/tag_1-skøtt-skydsgaard.webp",
-      "description": "Rådgivning, nedrivning, opretning, nyt undertag og nye teglsten. Derudover hel ny træbeklædning på gavle og udhæng, udført i varmebehandlet thermo-fyr. ",
+      "description": "Nyt tegltag og ny træbeklædning på privat villa. Taget er rettet op og lagt med nyt undertag og nye teglsten, og gavle og udhæng er beklædt med varmebehandlet thermo-fyr. Vi stod for hele forløbet fra rådgivning og nedrivning til færdigt tag.",
       "year": "2025",
       "category": "Renovering"
     },
@@ -56,12 +91,12 @@
         "images/projects/mcdonalds-skur_4.webp"
       ],
       "number": "003",
-      "client": "JV Totalentreprise",
+      "client": "JV Construction",
       "location": "Brabrand, Aarhus",
-      "title": "Opbevaringsskur, McDonalds - Brabrand",
+      "title": "Skur og containergård, Brabrand",
       "id": 3,
       "image": "images/projects/mcdonalds-skur_1.webp",
-      "description": "Opførelse af opbevaringsskur, containergård samt plankeværk udført for JV Construction, til nyopført McDonalds i Brabrand. ",
+      "description": "Opbevaringsskur, containergård og plankeværk til nyopført McDonald's. Skuret er opført som trækonstruktion på støbt sokkel. Udført for JV Construction.",
       "year": "2025",
       "category": "Byggeprojekt"
     },
@@ -82,7 +117,7 @@
       "title": "Toiletvogn, Ofelia Plads",
       "id": 4,
       "image": "/images/projects/toiletvogn_1-skøtt-skydsgaard.webp",
-      "description": "Eksklusive toiletrum med kompromisløs funktionalitet og æstetik. Indvendigt beklædt i 2mm rustfrit ståplade for nem rengøring. Udvendigt udsmykket med italiensk specialfremstillet elementer i tombak. Elegant og robust. ",
+      "description": "Toiletvogn til havnefronten i København. Udvendigt beklædt med specialfremstillede italienske elementer i tombak, indvendigt med 2 mm rustfri stålplade. Robust i brug og nem at rengøre.",
       "year": "2025",
       "category": "Byggeprojekt"
     },
@@ -96,15 +131,15 @@
       "number": "005",
       "client": "Skøtt og Skydsgaard ApS",
       "location": "Mørke",
-      "title": "CNC skilt",
+      "title": "Værkstedsskilt, Mørke",
       "id": 5,
       "image": "/images/projects/skilt.webp",
-      "description": "Reklameskilt til værksted. Bearbejdet på vores nye CNC-maskine og udført i krydsfiner. Efterfølgende malet og lakeret med skibslak. ",
+      "description": "Skilt til vores eget værksted. Fræset i krydsfiner på vores CNC-maskine, derefter malet og lakeret med skibslak.",
       "year": "2025",
       "category": "Design"
     },
     {
-      "showOnMainPage": true,
+      "showOnMainPage": false,
       "extraImages": [
         "/images/projects/havelåge-2-skøtt-skydsgaard.webp",
         "/images/projects/havelåge-skøtt-skydsgaard.webp"
@@ -115,9 +150,29 @@
       "title": "Havelåge, Rønde",
       "id": 6,
       "image": "/images/projects/havelåge-skøtt-skydsgaard.webp",
-      "description": "Nedtagning, støbning og opførelse af ny havelåge for privatkunde. ",
+      "description": "Ny havelåge til privat have. Den gamle låge er taget ned, og der er støbt til nye stolper. Låge og stolper er udført i malet træ.",
       "year": "2025",
       "category": "Byggeprojekt"
+    },
+    {
+      "showOnMainPage": true,
+      "extraImages": [
+        "/images/projects/trappe-risskov_2.webp",
+        "/images/projects/trappe-risskov_3.webp",
+        "/images/projects/trappe-risskov_4.webp",
+        "/images/projects/trappe-risskov_5.webp",
+        "/images/projects/trappe-risskov_foer_1.webp",
+        "/images/projects/trappe-risskov_foer_2.webp"
+      ],
+      "number": "007",
+      "client": "Privatkunde",
+      "location": "Risskov",
+      "title": "Halvsvingstrappe, Risskov",
+      "id": 7,
+      "image": "/images/projects/trappe-risskov_1.webp",
+      "description": "Indendørs halvsvingstrappe i privat hjem. Trinene er skåret af genbrugte gulvbrædder, som har beholdt deres glød og spor af brug, og stødtrinene er i krydsfiner. De sidste billeder viser trappen før.",
+      "year": "2026",
+      "category": "Renovering"
     }
   ]
 }

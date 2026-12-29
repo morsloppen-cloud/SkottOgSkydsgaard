@@ -62,7 +62,8 @@ export class IndexComponent implements OnInit, AfterViewInit {
     ngOnInit() {
         this.projectService.getProjects().subscribe({
             next: (data) => {
-                this.allProjects = data;
+                // projects.json is in front page order; the index is listed by number
+                this.allProjects = [...data].sort((a, b) => a.number.localeCompare(b.number));
                 this.displayProjects = []; // Clear current
                 this.loadInitial();
             },
