@@ -1,5 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+    // Keep a tap on a touch screen from leaving an element stuck in its hover style
+    future: { hoverOnlyWhenSupported: true },
     content: [
         "./src/**/*.{html,ts}",
     ],

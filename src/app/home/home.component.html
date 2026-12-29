@@ -33,11 +33,11 @@
           <div class="w-full h-[60vh] md:h-[40vh] overflow-hidden bg-zinc-900 rounded-sm relative">
             <img loading="lazy" [src]="project.image"
               [style.object-position]="'50% ' + (project.imagePosition ?? 50) + '%'"
-              class="project-img w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out"
+              class="project-img w-full h-full object-cover grayscale group-hover:grayscale-0 group-[.is-centered]:grayscale-0 transition-all duration-700 ease-out"
               #projectImage alt="{{project.title}}">
 
             <!-- Overlay Content -->
-            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500"></div>
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent group-[.is-centered]:bg-transparent transition-colors duration-500"></div>
           </div>
 
           <!-- Info (Below Image) -->

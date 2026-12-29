@@ -21,6 +21,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     @ViewChildren('projectImage') projectImages!: QueryList<ElementRef>;
     @ViewChild('skottLogo') skottLogo!: ElementRef;
     @ViewChild('skydsgaardLogo') skydsgaardLogo!: ElementRef;
+    private centerObserver?: IntersectionObserver;
 
     constructor(private projectService: ProjectService, private state: StateService, private cdr: ChangeDetectorRef) { }
 
@@ -48,6 +49,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
             // console.log('ViewChildren changes detected. Count:', list.length);
             if (list.length > 0) {
                 this.initProjectAnimations();
+                this.initTouchColors();
             }
         });
     }
@@ -136,11 +138,30 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
         ScrollTrigger.refresh();
     }
 
+    /**
+     * Touch screens have no mouse-over, so there a project gets its colors
+     * while it crosses the middle of the screen.
+     */
+    initTouchColors(): void {
+        this.centerObserver?.disconnect();
+
+        // Same condition as Tailwind's hoverOnlyWhenSupported, so a device uses one or the other
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+        this.centerObserver = new IntersectionObserver(
+            entries => entries.forEach(entry =>
+                entry.target.classList.toggle('is-centered', entry.isIntersecting)),
+            { rootMargin: '-50% 0px -50% 0px' } // a line across the middle of the screen
+        );
+        this.projectItems.forEach(item => this.centerObserver!.observe(item.nativeElement));
+    }
+
     resetToHome(): void {
         // handled globally now
     }
 
     ngOnDestroy(): void {
+        this.centerObserver?.disconnect();
         ScrollTrigger.getAll().forEach(t => t.kill());
     }
 }
