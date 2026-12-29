@@ -49,7 +49,7 @@ import { gsap } from 'gsap';
                              [class.border-white]="currentImageIndex() === i"
                              [class.border-transparent]="currentImageIndex() !== i"
                              [class.opacity-100]="currentImageIndex() === i">
-                             <img [src]="img" class="w-full h-full object-cover">
+                             <img loading="lazy" [src]="img" class="w-full h-full object-cover">
                         </div>
                      </div>
                 </div>
