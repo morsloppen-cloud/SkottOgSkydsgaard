@@ -27,6 +27,8 @@
     {
       "showOnMainPage": true,
       "extraImages": [
+        "/images/projects/roende-boernehus_7.webp",
+        "/images/projects/roende-boernehus_1.webp",
         "/images/projects/roende-boernehus_2.webp",
         "/images/projects/roende-boernehus_3.webp",
         "/images/projects/roende-boernehus_4.webp",
@@ -37,7 +39,7 @@
       "location": "Rønde",
       "title": "Børnehus, Rønde",
       "id": 8,
-      "image": "/images/projects/roende-boernehus_1.webp",
+      "image": "/images/projects/roende-boernehus_6.webp",
       "description": "Bæredygtigt pilotprojekt på 955 m² for Syddjurs Kommune. Facade og tag er beklædt med genbrugsplader, og ydervæggene er isoleret med sammenpresset halm. Udført for JDH-BYG i samarbejde med blandt andre Rytters Tømrerfirma.",
       "year": "2026",
       "category": "Byggeprojekt"
@@ -45,6 +47,8 @@
     {
       "showOnMainPage": true,
       "extraImages": [
+        "/images/projects/ekko-smukfest_6.webp",
+        "/images/projects/ekko-smukfest_1.webp",
         "/images/projects/ekko-smukfest_2.webp",
         "/images/projects/ekko-smukfest_3.webp",
         "/images/projects/ekko-smukfest_4.webp"
@@ -54,7 +58,7 @@
       "location": "Skanderborg",
       "title": "EKKO, SMUKfest",
       "id": 9,
-      "image": "/images/projects/ekko-smukfest_1.webp",
+      "image": "/images/projects/ekko-smukfest_5.webp",
       "description": "SMUKfests nye scene til elektronisk musik, placeret midt mellem bøgetræerne. Spejlfladerne reflekterer skoven om dagen og bliver en del af lysshowet om aftenen. Bygget og monteret i samarbejde med SMUKfest.",
       "year": "2026",
       "category": "Byggeprojekt"
