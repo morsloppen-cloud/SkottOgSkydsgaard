@@ -1,5 +1,7 @@
-import { Component, ElementRef, EffectRef, effect, computed, ViewChildren, QueryList, NgZone, ChangeDetectorRef, signal, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, PLATFORM_ID, effect, computed, inject, NgZone, signal } from '@angular/core';
+import { CommonModule, Location, isPlatformBrowser } from '@angular/common';
+import { Title } from '@angular/platform-browser';
+import { ProjectService } from '../services/project.service';
 import { StateService } from '../services/state.service';
 import { gsap } from 'gsap';
 
@@ -94,14 +96,48 @@ export class ProjectDetailComponent {
 
     hasMultipleImages = computed(() => this.allImages().length > 1);
 
+    private location = inject(Location);
+    private title = inject(Title);
+    private projectService = inject(ProjectService);
+    private isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
+    /** True while the address bar shows the open project's own address */
+    private showsProjectUrl = false;
+    private previousTitle = '';
+
     constructor(public state: StateService, private ngZone: NgZone) {
         effect(() => {
             const p = this.project();
             if (p) {
                 this.currentImageIndex.set(0); // Reset on open
+                this.showProjectUrl();
                 this.animateOpen();
             }
-        }, { allowSignalWrites: true });
+        });
+
+        // The browser's back button closes the panel
+        const popState = this.location.subscribe(() => {
+            if (this.showsProjectUrl && this.project()) {
+                this.restorePage();
+                this.animateClose();
+            }
+        });
+        inject(DestroyRef).onDestroy(() => popState.unsubscribe());
+    }
+
+    /** Show the project's own address, so it can be shared, bookmarked and reloaded */
+    private showProjectUrl(): void {
+        const p = this.project();
+        if (!p || !this.isBrowser || this.showsProjectUrl) return;
+        this.previousTitle = this.title.getTitle();
+        this.location.go(this.projectService.urlFor(p));
+        this.title.setTitle(`${p.title} | Skøtt & Skydsgaard`);
+        this.showsProjectUrl = true;
+    }
+
+    private restorePage(): void {
+        this.showsProjectUrl = false;
+        this.title.setTitle(this.previousTitle);
     }
 
     nextImage(e: Event) {
@@ -134,6 +170,15 @@ export class ProjectDetailComponent {
     }
 
     close() {
+        if (this.showsProjectUrl) {
+            this.restorePage();
+            // Step back to the page underneath, so the back button does not reopen the project
+            this.location.back();
+        }
+        this.animateClose();
+    }
+
+    private animateClose() {
         const tl = gsap.timeline({
             onComplete: () => {
                 this.ngZone.run(() => {
